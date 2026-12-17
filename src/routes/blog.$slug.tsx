@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { FadeUp } from "@/lib/fade-up";
 import { getPost } from "@/lib/blog-posts";
+import type { BlogImage } from "@/lib/blog-posts";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -57,6 +58,34 @@ function PostNotFound() {
   );
 }
 
+function ImageCaption({ children }: { children: string }) {
+  return (
+    <figcaption className="mt-3 text-[13px] leading-relaxed text-[color:var(--ebron-muted)]">
+      {children}
+    </figcaption>
+  );
+}
+
+function BodyImage({ image }: { image: BlogImage }) {
+  return (
+    <figure className="my-10">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        className="h-auto w-full rounded-[4px] object-cover"
+        style={{
+          objectPosition: image.pos ?? "center center",
+          filter: "saturate(0.97) contrast(1.02)",
+        }}
+      />
+      {image.caption && <ImageCaption>{image.caption}</ImageCaption>}
+    </figure>
+  );
+}
+
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
 
@@ -88,36 +117,116 @@ function BlogPostPage() {
             <p className="mt-6 text-[19px] leading-relaxed text-[color:var(--ebron-muted)]">
               {post.subtitle}
             </p>
+            {post.organisation && (
+              <p className="mt-4 text-[15px] leading-relaxed text-[color:var(--ebron-green-dark)]">
+                {post.organisation}
+              </p>
+            )}
           </FadeUp>
         </div>
 
         <div className="mx-auto max-w-[1080px] px-6 lg:px-10 mt-12 md:mt-16">
           <FadeUp>
-            <div
-              className="w-full overflow-hidden rounded-[4px]"
-              style={{ aspectRatio: "16 / 10" }}
-            >
-              <img
-                src={post.image}
-                alt={post.imageAlt}
-                className="h-full w-full object-cover"
-                style={{
-                  objectPosition: post.imagePos,
-                  filter: "saturate(0.97) contrast(1.02)",
-                }}
-              />
-            </div>
+            <figure>
+              <div
+                className="w-full overflow-hidden rounded-[4px]"
+                style={{ aspectRatio: "16 / 10" }}
+              >
+                <img
+                  src={post.image}
+                  alt={post.imageAlt}
+                  width={1080}
+                  height={810}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover"
+                  style={{
+                    objectPosition: post.imagePos,
+                    filter: "saturate(0.97) contrast(1.02)",
+                  }}
+                />
+              </div>
+              {post.imageCaption && (
+                <ImageCaption>{post.imageCaption}</ImageCaption>
+              )}
+            </figure>
           </FadeUp>
         </div>
 
         <div className="mx-auto max-w-[720px] px-6 py-16 md:py-24">
-          {post.body.map((para, i) => (
-            <FadeUp key={i}>
-              <p className="mb-7 text-[17px] leading-[1.75] text-[color:var(--ebron-charcoal)]">
-                {para}
-              </p>
-            </FadeUp>
-          ))}
+          {post.body.map((block, i) => {
+            if (typeof block === "string") {
+              return (
+                <FadeUp key={i}>
+                  <p className="mb-7 text-[17px] leading-[1.75] text-[color:var(--ebron-charcoal)]">
+                    {block}
+                  </p>
+                </FadeUp>
+              );
+            }
+
+            if (block.type === "heading") {
+              return (
+                <FadeUp key={i}>
+                  <h2
+                    className="mb-6 mt-12"
+                    style={{ fontSize: "clamp(26px, 3vw, 34px)", fontWeight: 400 }}
+                  >
+                    {block.text}
+                  </h2>
+                </FadeUp>
+              );
+            }
+
+            if (block.type === "list") {
+              return (
+                <FadeUp key={i}>
+                  <ul className="mb-8 list-disc space-y-3 pl-6 text-[17px] leading-[1.75] text-[color:var(--ebron-charcoal)]">
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </FadeUp>
+              );
+            }
+
+            if (block.type === "image") {
+              return (
+                <FadeUp key={i}>
+                  <BodyImage image={block.image} />
+                </FadeUp>
+              );
+            }
+
+            return (
+              <FadeUp key={i}>
+                <figure className="my-10">
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    {block.images.map((image) => (
+                      <div
+                        key={image.src}
+                        className="w-full overflow-hidden rounded-[4px]"
+                        style={{ aspectRatio: "4 / 5" }}
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                          style={{
+                            objectPosition: image.pos ?? "center center",
+                            filter: "saturate(0.97) contrast(1.02)",
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <ImageCaption>{block.caption}</ImageCaption>
+                </figure>
+              </FadeUp>
+            );
+          })}
 
           <div className="mt-10 pt-8 border-t border-[color:var(--ebron-muted)]/20">
             <Link

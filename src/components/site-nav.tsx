@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import logoGreen from "@/assets/ebron-logo-green-v2.png.asset.json";
 import logoLight from "@/assets/ebron-logo-white-v2.png.asset.json";
@@ -17,6 +17,8 @@ const links = [
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const solid = scrolled || pathname !== "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -33,7 +35,7 @@ export function SiteNav() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ease-out ${
-          scrolled
+          solid
             ? "bg-[color:var(--ebron-cream)]/90 backdrop-blur-md border-b border-[color:var(--ebron-muted)]/15"
             : "bg-transparent border-b border-transparent"
         }`}
@@ -41,7 +43,7 @@ export function SiteNav() {
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 flex items-center justify-between h-28">
           <Link to="/" className="flex items-center" aria-label="Ebron home">
             <img
-              src={scrolled ? logoGreen.url : logoLight.url}
+              src={solid ? logoGreen.url : logoLight.url}
               alt="Ebron Sustainable Solution"
               className="h-16 md:h-20 w-auto transition-opacity duration-300 ease-out"
               style={{ filter: "none" }}
@@ -54,10 +56,10 @@ export function SiteNav() {
                 href={l.href}
                 className="link-underline text-[15px] transition-colors duration-300 ease-out"
                 style={{
-                  color: scrolled
+                  color: solid
                     ? "var(--ebron-charcoal)"
                     : "var(--ebron-cream)",
-                  textShadow: scrolled
+                  textShadow: solid
                     ? "none"
                     : "0 1px 10px rgba(31,76,44,0.5)",
                 }}
@@ -78,7 +80,7 @@ export function SiteNav() {
             onClick={() => setOpen(true)}
             className="md:hidden p-2 transition-colors duration-300 ease-out"
             style={{
-              color: scrolled
+              color: solid
                 ? "var(--ebron-green-dark)"
                 : "var(--ebron-cream)",
             }}

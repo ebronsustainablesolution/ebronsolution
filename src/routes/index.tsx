@@ -24,6 +24,7 @@ import rec7 from "@/assets/recognition/ebron_7.png.asset.json";
 import rec8 from "@/assets/recognition/ebron_8.png.asset.json";
 import rec4 from "@/assets/recognition/ebron_4.jpeg.asset.json";
 import recAward from "@/assets/recognition/commitment_award_2026.jpeg.asset.json";
+import abaRegistration from "@/assets/aba-north/registration.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -652,6 +653,15 @@ function HomePage() {
             `}</style>
             <div className="recognition-grid">
               {[
+                {
+                  img: abaRegistration.url,
+                  eyebrow: "Aba North, Abia State",
+                  caption:
+                    "Clean Cookstoves for Enhanced Well-Being Programme, December 2026",
+                  alt: "Registration and screening under the canopy at the Aba North LGA Headquarters",
+                  pos: "center center",
+                  href: "/blog/clean-cookstoves-aba-north-2026",
+                },
                 {
                   img: rec4.url,
                   eyebrow: "With Dr. Ngozi Okonjo-Iweala · WTO",
