@@ -25,12 +25,21 @@ import rec8 from "@/assets/recognition/ebron_8.png.asset.json";
 import rec4 from "@/assets/recognition/ebron_4.jpeg.asset.json";
 import recAward from "@/assets/recognition/commitment_award_2026.jpeg.asset.json";
 import abaRegistration from "@/assets/aba-north/registration.jpeg.asset.json";
+import abaRecipient from "@/assets/aba-north/stove-kit.jpeg.asset.json";
+import abaEyeScreening from "@/assets/aba-north/eye-screening.jpeg.asset.json";
+import abaStoveKit from "@/assets/aba-north/recipient-stove.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     links: [{ rel: "canonical", href: "/" }],
     meta: [
+      { title: "Ebron Sustainable Solution — Clean Energy for Communities" },
+      { name: "description", content: "Clean cooking and clean-energy solutions rooted in rural communities. Discover Ebron's work, approach and latest Aba North programme." },
+      { property: "og:title", content: "Ebron Sustainable Solution — Clean Energy for Communities" },
+      { property: "og:description", content: "Clean cooking and clean-energy solutions rooted in rural communities. Discover Ebron's work, approach and latest Aba North programme." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/" },
       { property: "og:image", content: heroImg.url },
       { name: "twitter:image", content: heroImg.url },
@@ -397,6 +406,48 @@ function HomePage() {
               </FadeUp>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* LATEST PROGRAMME */}
+      <section id="latest-programme" aria-labelledby="latest-programme-heading" className="bg-[color:var(--ebron-sand)]">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 py-32 md:py-44">
+          <FadeUp>
+            <p className="eyebrow">Latest programme</p>
+            <h2 id="latest-programme-heading" className="mt-4" style={{ fontSize: "clamp(36px, 5vw, 56px)", fontWeight: 400 }}>
+              Aba North, December 2026
+            </h2>
+            <p className="mt-8 max-w-[760px] text-[17px] leading-relaxed text-[color:var(--ebron-charcoal)]">
+              On 10 and 11 December 2026 we ran the Clean Cookstoves for Enhanced Well-Being Programme at the Aba North Local Government Area Headquarters in Eziama Aba, Abia State. Two days of free eye screening, health talks, live cooking demonstrations, and thirty clean cookstoves handed to women who cook on firewood every day.
+            </p>
+          </FadeUp>
+          <div className="mt-16 grid gap-8 md:grid-cols-3">
+            <div className="md:col-span-2 md:row-span-2">
+              <FadeUp>
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
+                  <img src={abaRecipient.url} alt="A woman holding her new clean cookstove and a bag of wood pellets in front of the programme banner." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: "center 30%" }} />
+                </div>
+              </FadeUp>
+            </div>
+            <FadeUp delay={60}>
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
+                <img src={abaEyeScreening.url} alt="An optician examining a woman's eyes at a table with a trial lens case open." width={810} height={1080} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+            </FadeUp>
+            <FadeUp delay={120}>
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
+                <img src={abaStoveKit.url} alt="A clean cookstove, a cooking pot and bags of wood pellets displayed on a table." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+            </FadeUp>
+          </div>
+          <FadeUp>
+            <Link to="/blog/$slug" params={{ slug: "clean-cookstoves-aba-north-2026" }} className="mt-10 inline-flex items-center rounded-full bg-[color:var(--ebron-green)] hover:bg-[color:var(--ebron-green-dark)] text-[color:var(--ebron-cream)] px-7 py-3.5 text-[15px] font-medium transition-colors">
+              Read the full story
+            </Link>
+            <p className="mt-3 text-[13px] leading-relaxed text-[color:var(--ebron-muted)]">
+              In partnership with Aba North Local Government Area Council. Funded through the Commitment Award 2026.
+            </p>
+          </FadeUp>
         </div>
       </section>
 

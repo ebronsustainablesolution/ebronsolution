@@ -200,7 +200,7 @@ function BlogPostPage() {
             return (
               <FadeUp key={i}>
                 <figure className="my-10">
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className={`grid gap-4 ${block.images.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
                     {block.images.map((image) => (
                       <div
                         key={image.src}

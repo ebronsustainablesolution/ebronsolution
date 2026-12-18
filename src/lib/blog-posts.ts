@@ -46,12 +46,12 @@ export const blogPosts: BlogPost[] = [
     organisation: "Aba North Local Government Area Council, Abia State",
     subtitle:
       "Ebron spent two days at the Aba North LGA Headquarters with free eye screening, health talks on firewood smoke, live cooking demonstrations, and thirty clean cookstoves handed to women who cook on firewood every day.",
-    image: abaRegistration.url,
-    imagePos: "center center",
+    image: abaRecipientStove.url,
+    imagePos: "center 30%",
     imageAlt:
-      "A health worker filling in a form at a table while a group of women sit waiting to be screened.",
+      "A woman holding her new clean cookstove and a bag of wood pellets in front of the programme banner.",
     imageCaption:
-      "Registration and screening under the canopy at the Aba North LGA Headquarters.",
+      "A woman with her new clean cookstove and starter pellets.",
     body: [
       "On 10 and 11 December 2026, Ebron Sustainable Solution ran the Clean Cookstoves for Enhanced Well-Being Programme at the Aba North Local Government Area Headquarters in Eziama Aba, Abia State, in partnership with the Aba North Local Government Area Council.",
       "Most of the conversation about clean cooking in Nigeria happens in conference rooms. This one happened in a yard, under a canopy, with women who cook on firewood every single day.",
@@ -68,6 +68,17 @@ export const blogPosts: BlogPost[] = [
           "A live demonstration of how to light the cookstove, feed it and cook on it",
           "Handover of thirty clean cookstoves to thirty women",
         ],
+      },
+      {
+        type: "image",
+        image: {
+          src: abaRegistration.url,
+          alt: "A health worker filling in a form at a table while a group of women sit waiting.",
+          width: 1080,
+          height: 810,
+          caption: "Registration and intake under the canopy at the LGA headquarters.",
+          pos: "center center",
+        },
       },
       "The eye screening was run by Pillars of Vision and Health. It matters more than it may look on paper. Years of cooking in smoke damages sight, and for most of the women who came through that tent it was the first time anyone had examined their eyes.",
       {
@@ -107,13 +118,6 @@ export const blogPosts: BlogPost[] = [
             pos: "center 30%",
           },
           {
-            src: abaRecipientStove.url,
-            alt: "A woman holding her new clean cookstove and a bag of wood pellets.",
-            width: 960,
-            height: 1280,
-            pos: "center 30%",
-          },
-          {
             src: abaRecipientSeated.url,
             alt: "An older woman seated, holding her new clean cookstove and wood pellets.",
             width: 810,
@@ -121,7 +125,7 @@ export const blogPosts: BlogPost[] = [
             pos: "center 30%",
           },
         ],
-        caption: "Three of the thirty women who received a stove.",
+        caption: "Some of the women who received a stove.",
       },
       { type: "heading", text: "Who made it possible" },
       "This programme was funded through the Commitment Award 2026, presented to our CEO by the Willy Brandt School of Public Policy at the University of Erfurt, Germany, with support from the Engagementpreis-Stiftung. It was hosted by the Aba North Local Government Area Council, with PowerStove NG as technical partner and Pillars of Vision and Health handling the eye screening.",
