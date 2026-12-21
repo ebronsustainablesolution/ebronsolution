@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { Instagram, Linkedin } from "lucide-react";
 import logoLight from "@/assets/ebron-logo-white-v2.png.asset.json";
 
@@ -8,7 +9,7 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-3">
           <div>
             <img
-              src={logoLight.url}
+              src={assetUrl(logoLight)}
               alt="Ebron"
               className="h-14 w-auto"
               style={{ filter: "none" }}

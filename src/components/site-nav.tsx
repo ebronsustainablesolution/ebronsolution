@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
@@ -43,7 +44,7 @@ export function SiteNav() {
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 flex items-center justify-between h-28">
           <Link to="/" className="flex items-center" aria-label="Ebron home">
             <img
-              src={solid ? logoGreen.url : logoLight.url}
+              src={solid ? assetUrl(logoGreen) : assetUrl(logoLight)}
               alt="Ebron Sustainable Solution"
               className="h-16 md:h-20 w-auto transition-opacity duration-300 ease-out"
               style={{ filter: "none" }}
@@ -96,7 +97,7 @@ export function SiteNav() {
         <div className="fixed inset-0 z-50 bg-[color:var(--ebron-green-dark)] text-[color:var(--ebron-cream)] flex flex-col">
           <div className="flex items-center justify-between h-24 px-6">
             <img
-              src={logoLight.url}
+              src={assetUrl(logoLight)}
               alt="Ebron"
               className="h-12 w-auto"
               style={{ filter: "none" }}

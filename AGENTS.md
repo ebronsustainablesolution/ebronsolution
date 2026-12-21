@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Resolve CDN asset pointers through `src/lib/asset-url.ts`; external hosts cannot serve Lovable's relative asset paths.

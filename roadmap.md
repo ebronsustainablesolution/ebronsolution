@@ -1,3 +1,3 @@
 # Current tasks
-- Homepage section and updated article completed; desktop and mobile checks passed.
-- Commit prepared with the requested message. Connected GitHub sync delivers it after this turn; remote delivery is not verifiable here.
+- External-host image addresses fixed; desktop, mobile, journal and partner-page image checks passed.
+- Netlify production deployment remains pending; no Netlify connection is available here to trigger or verify it.

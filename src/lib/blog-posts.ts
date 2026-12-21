@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import recAward from "@/assets/recognition/commitment_award_2026.jpeg.asset.json";
 import abaRegistration from "@/assets/aba-north/registration.jpeg.asset.json";
 import abaEyeScreening from "@/assets/aba-north/eye-screening.jpeg.asset.json";
@@ -46,7 +47,7 @@ export const blogPosts: BlogPost[] = [
     organisation: "Aba North Local Government Area Council, Abia State",
     subtitle:
       "Ebron spent two days at the Aba North LGA Headquarters with free eye screening, health talks on firewood smoke, live cooking demonstrations, and thirty clean cookstoves handed to women who cook on firewood every day.",
-    image: abaRecipientStove.url,
+    image: assetUrl(abaRecipientStove),
     imagePos: "center 30%",
     imageAlt:
       "A woman holding her new clean cookstove and a bag of wood pellets in front of the programme banner.",
@@ -72,7 +73,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "image",
         image: {
-          src: abaRegistration.url,
+          src: assetUrl(abaRegistration),
           alt: "A health worker filling in a form at a table while a group of women sit waiting.",
           width: 1080,
           height: 810,
@@ -84,7 +85,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "image",
         image: {
-          src: abaEyeScreening.url,
+          src: assetUrl(abaEyeScreening),
           alt: "An optician examining a woman's eyes at a table with a trial lens case open.",
           width: 810,
           height: 1080,
@@ -98,7 +99,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: "image",
         image: {
-          src: abaStoveKit.url,
+          src: assetUrl(abaStoveKit),
           alt: "A clean cookstove, a pot and bags of wood pellets displayed on a table in front of the programme banner.",
           width: 960,
           height: 1280,
@@ -111,14 +112,14 @@ export const blogPosts: BlogPost[] = [
         type: "imageGrid",
         images: [
           {
-            src: abaRecipientPointing.url,
+            src: assetUrl(abaRecipientPointing),
             alt: "A woman smiling and pointing at the clean cookstove she has just received.",
             width: 810,
             height: 1080,
             pos: "center 30%",
           },
           {
-            src: abaRecipientSeated.url,
+            src: assetUrl(abaRecipientSeated),
             alt: "An older woman seated, holding her new clean cookstove and wood pellets.",
             width: 810,
             height: 1080,
@@ -141,7 +142,7 @@ export const blogPosts: BlogPost[] = [
     dateLabel: "July 2026",
     subtitle:
       "Our CEO received the Commitment Award 2026 at the Willy Brandt School of Public Policy, University of Erfurt, in recognition of sustainable work on clean energy and community development.",
-    image: recAward.url,
+    image: assetUrl(recAward),
     imagePos: "center 40%",
     imageAlt: "Commitment Award 2026 ceremony at the University of Erfurt",
     body: [

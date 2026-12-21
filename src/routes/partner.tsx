@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
@@ -35,13 +36,13 @@ const partnerTypes = [
   {
     label: "Distribution",
     title: "Distribution Partners",
-    image: cookstoveImg.url,
+    image: assetUrl(cookstoveImg),
     body: "Cooperatives, NGOs, and community organizations that can help us reach new areas.",
   },
   {
     label: "Government",
     title: "Government and Institutional Partners",
-    image: solarWater.url,
+    image: assetUrl(solarWater),
     body: "Local government councils and agencies working on rural electrification, women's health, and climate resilience.",
   },
 ];

@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/asset-url";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { SiteNav } from "@/components/site-nav";
@@ -41,8 +42,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/" },
-      { property: "og:image", content: heroImg.url },
-      { name: "twitter:image", content: heroImg.url },
+      { property: "og:image", content: assetUrl(heroImg) },
+      { name: "twitter:image", content: assetUrl(heroImg) },
     ],
   }),
 });
@@ -64,8 +65,8 @@ const offerings: Offering[] = [
     id: "cookstoves",
     eyebrow: "Clean Cookstoves",
     title: "Clean Cookstoves",
-    image: cookstoveImg.url,
-    imageBig: cookstoveBig.url,
+    image: assetUrl(cookstoveImg),
+    imageBig: assetUrl(cookstoveBig),
     card:
       "Our clean cookstoves use far less firewood than open fires and cut smoke inside the home significantly. They are designed to work with the pots and cooking styles rural households already use, so families do not have to change how they cook to benefit from the switch.",
     subject: "Cookstove enquiry",
@@ -122,8 +123,8 @@ const offerings: Offering[] = [
     id: "offgrid",
     eyebrow: "Off-Grid Community Solutions",
     title: "Off-Grid Community Solutions",
-    image: solarWater.url,
-    imageBig: solarWater.url,
+    image: assetUrl(solarWater),
+    imageBig: assetUrl(solarWater),
     card:
       "For projects larger than a single home: water pumping, shared solar for clinics or schools, streetlights, and business power for market vendors. We plan these projects alongside community leaders and cooperatives, sized to what the community actually needs.",
     subject: "Community project enquiry",
@@ -193,19 +194,19 @@ const team = [
   {
     name: "Nnenna Ebem",
     role: "Chief Executive Officer",
-    photo: nnennaImg.url,
+    photo: assetUrl(nnennaImg),
     bio: "Nnenna is a lawyer with a background in energy policy and clean-energy advocacy. She studied law at the University of Uyo and the Nigerian Law School, and has worked with the Nigerian Electricity Regulatory Commission, the Renewable Energy and Energy Efficiency Alliance of Nigeria, and Talba & Co on energy law matters. She co-founded Youthspire Africa and volunteers with climate advocacy groups. At Ebron, she leads strategy and manages relationships with regulators and policy partners.",
   },
   {
     name: "Abimbola Abe",
     role: "Chief Operating Officer",
-    photo: abimbolaImg.url,
+    photo: assetUrl(abimbolaImg),
     bio: "Abimbola runs Ebron's day-to-day operations, marketing, and customer relationships. She is a marketing professional and sustainability advocate, currently studying at Nexford University and certified in Green Digital Skills. Before Ebron, she led customer acquisition in the renewable energy sector, and she co-founded Youthspire, a nonprofit training young people in climate action.",
   },
   {
     name: "Aruoture Akpofure, Esq.",
     role: "Managing Director",
-    photo: aruotureImg.url,
+    photo: assetUrl(aruotureImg),
     bio: "Aruoture is a corporate lawyer with seven years of experience and a specialization in Nigerian renewable-energy regulation. He advises Ebron pro bono on corporate governance, compliance, and the licensing requirements that come with off-grid energy work. He is a member of the Nigerian Bar Association and the Chartered Institute of Arbitrators, and serves on the directorate of the Policy Round Table.",
   },
 ];
@@ -233,7 +234,7 @@ function HomePage() {
         className="relative min-h-[100dvh] w-full overflow-hidden flex items-end"
       >
         <img
-          src={heroImg.url}
+          src={assetUrl(heroImg)}
           alt="A woman carrying firewood home at golden hour in rural Nigeria"
           className="absolute inset-0 h-full w-full object-cover kenburns blur-[2px]"
           fetchPriority="high"
@@ -425,18 +426,18 @@ function HomePage() {
             <div className="md:col-span-2 md:row-span-2">
               <FadeUp>
                 <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
-                  <img src={abaRecipient.url} alt="A woman holding her new clean cookstove and a bag of wood pellets in front of the programme banner." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: "center 30%" }} />
+                  <img src={assetUrl(abaRecipient)} alt="A woman holding her new clean cookstove and a bag of wood pellets in front of the programme banner." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: "center 30%" }} />
                 </div>
               </FadeUp>
             </div>
             <FadeUp delay={60}>
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
-                <img src={abaEyeScreening.url} alt="An optician examining a woman's eyes at a table with a trial lens case open." width={810} height={1080} loading="lazy" className="h-full w-full object-cover" />
+                <img src={assetUrl(abaEyeScreening)} alt="An optician examining a woman's eyes at a table with a trial lens case open." width={810} height={1080} loading="lazy" className="h-full w-full object-cover" />
               </div>
             </FadeUp>
             <FadeUp delay={120}>
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
-                <img src={abaStoveKit.url} alt="A clean cookstove, a cooking pot and bags of wood pellets displayed on a table." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" />
+                <img src={assetUrl(abaStoveKit)} alt="A clean cookstove, a cooking pot and bags of wood pellets displayed on a table." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" />
               </div>
             </FadeUp>
           </div>
@@ -496,7 +497,7 @@ function HomePage() {
           <FadeUp>
             <div className="aspect-[3/4] w-full overflow-hidden bg-[color:var(--ebron-cream)]">
               <img
-                src={amakaPortrait.url}
+                src={assetUrl(amakaPortrait)}
                 alt="Amaka in her kitchen"
                 loading="lazy"
                 className="h-full w-full object-cover"
@@ -705,7 +706,7 @@ function HomePage() {
             <div className="recognition-grid">
               {[
                 {
-                  img: abaRegistration.url,
+                  img: assetUrl(abaRegistration),
                   eyebrow: "Aba North, Abia State",
                   caption:
                     "Clean Cookstoves for Enhanced Well-Being Programme, December 2026",
@@ -714,7 +715,7 @@ function HomePage() {
                   href: "/blog/clean-cookstoves-aba-north-2026",
                 },
                 {
-                  img: rec4.url,
+                  img: assetUrl(rec4),
                   eyebrow: "With Dr. Ngozi Okonjo-Iweala · WTO",
                   caption:
                     "Our founder with Dr. Ngozi Okonjo-Iweala, Director-General of the World Trade Organization, on the sidelines of an international convening.",
@@ -722,7 +723,7 @@ function HomePage() {
                   pos: "center center",
                 },
                 {
-                  img: rec7.url,
+                  img: assetUrl(rec7),
                   eyebrow: "With Wole Soyinka · NYU Abu Dhabi",
                   caption:
                     "Our founder with Nobel Laureate Wole Soyinka, discussing how literature and the arts can raise environmental awareness in Nigerian universities.",
@@ -730,7 +731,7 @@ function HomePage() {
                   pos: "center 30%",
                 },
                 {
-                  img: recAward.url,
+                  img: assetUrl(recAward),
                   eyebrow: "Commitment Award 2026 · University of Erfurt",
                   caption:
                     "Receiving the Commitment Award 2026 at the Willy Brandt School of Public Policy, University of Erfurt — recognizing sustainable work on clean energy and community development.",
@@ -739,7 +740,7 @@ function HomePage() {
                   href: "/blog/commitment-award-2026",
                 },
                 {
-                  img: rec2.url,
+                  img: assetUrl(rec2),
                   eyebrow: "Speaking at COP28 · Nigeria Pavilion",
                   caption:
                     "Our founder addressing the Nigeria Pavilion at COP28 in Dubai on the theme of nurturing Nigeria's clean-energy future.",
@@ -747,7 +748,7 @@ function HomePage() {
                   pos: "center 30%",
                 },
                 {
-                  img: rec1.url,
+                  img: assetUrl(rec1),
                   eyebrow: "COP28 Panel · Climate Change Awareness",
                   caption:
                     "Panel discussion at the Nigeria Pavilion, COP28, alongside young leaders including the Special Adviser on Climate Change to the Lagos State Government.",
@@ -755,7 +756,7 @@ function HomePage() {
                   pos: "center 30%",
                 },
                 {
-                  img: rec6.url,
+                  img: assetUrl(rec6),
                   eyebrow: "IRENA Innovation Week · Germany · 2023",
                   caption:
                     "At the International Renewable Energy Agency's Innovation Week in Bonn, joining renewable-energy leaders from around the world.",
@@ -763,7 +764,7 @@ function HomePage() {
                   pos: "center 30%",
                 },
                 {
-                  img: rec8.url,
+                  img: assetUrl(rec8),
                   eyebrow: "Youth Energy Summit · Nairobi · 2023",
                   caption:
                     "At YES!, joining young energy leaders from across the continent working on Africa's electrification, alongside representatives from government and industry.",
@@ -771,7 +772,7 @@ function HomePage() {
                   pos: "center 20%",
                 },
                 {
-                  img: rec3.url,
+                  img: assetUrl(rec3),
                   eyebrow: "Youth Climate Session · COP28",
                   caption:
                     "After a session with young climate advocates at COP28 in Dubai.",
@@ -779,7 +780,7 @@ function HomePage() {
                   pos: "center 30%",
                 },
                 {
-                  img: rec5.url,
+                  img: assetUrl(rec5),
                   eyebrow: "Children and Youth Pavilion · COP28",
                   caption:
                     "At the Children and Youth Pavilion, supporting the #YouthLeadClimateAction initiative, a partnership of the UN Youth Office, Connect4Climate, and the World Bank Group.",
@@ -908,7 +909,7 @@ function HomePage() {
               </p>
             </div>
             <div className="mt-14 aspect-[4/3] w-full max-w-md overflow-hidden">
-              <img src={boyFire.url} alt="A boy tending a cooking fire" loading="lazy" className="h-full w-full object-cover" />
+              <img src={assetUrl(boyFire)} alt="A boy tending a cooking fire" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </FadeUp>
           <FadeUp delay={100}>
