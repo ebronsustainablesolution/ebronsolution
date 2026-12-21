@@ -2,7 +2,6 @@ import { assetUrl } from "@/lib/asset-url";
 import recAward from "@/assets/recognition/commitment_award_2026.jpeg.asset.json";
 import abaRegistration from "@/assets/aba-north/registration.jpeg.asset.json";
 import abaEyeScreening from "@/assets/aba-north/eye-screening.jpeg.asset.json";
-import abaStoveKit from "@/assets/aba-north/recipient-stove.jpeg.asset.json";
 import abaRecipientPointing from "@/assets/aba-north/recipient-pointing.jpeg.asset.json";
 import abaRecipientStove from "@/assets/aba-north/stove-kit.jpeg.asset.json";
 import abaRecipientSeated from "@/assets/aba-north/recipient-seated.jpeg.asset.json";
@@ -99,12 +98,12 @@ export const blogPosts: BlogPost[] = [
       {
         type: "image",
         image: {
-          src: assetUrl(abaStoveKit),
-          alt: "A clean cookstove, a pot and bags of wood pellets displayed on a table in front of the programme banner.",
-          width: 960,
-          height: 1280,
-          caption: "The cookstove, a cooking pot and a starter supply of wood pellets.",
-          pos: "center center",
+          src: assetUrl(abaRecipientPointing),
+          alt: "A woman smiling and pointing at the clean cookstove she has just received.",
+          width: 810,
+          height: 1080,
+          caption: "A woman with the clean cookstove she received.",
+          pos: "center 30%",
         },
       },
       "Thirty stoves is not a national programme. It is thirty kitchens, and the households behind them, where cooking is about to get a great deal less harmful. That is a real number, and it is the one we are starting from.",

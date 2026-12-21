@@ -28,7 +28,7 @@ import recAward from "@/assets/recognition/commitment_award_2026.jpeg.asset.json
 import abaRegistration from "@/assets/aba-north/registration.jpeg.asset.json";
 import abaRecipient from "@/assets/aba-north/stove-kit.jpeg.asset.json";
 import abaEyeScreening from "@/assets/aba-north/eye-screening.jpeg.asset.json";
-import abaStoveKit from "@/assets/aba-north/recipient-stove.jpeg.asset.json";
+import abaStoveKit from "@/assets/aba-north/recipient-pointing.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -437,7 +437,7 @@ function HomePage() {
             </FadeUp>
             <FadeUp delay={120}>
               <div className="aspect-[4/5] w-full overflow-hidden rounded-[4px]">
-                <img src={assetUrl(abaStoveKit)} alt="A clean cookstove, a cooking pot and bags of wood pellets displayed on a table." width={960} height={1280} loading="lazy" className="h-full w-full object-cover" />
+                <img src={assetUrl(abaStoveKit)} alt="A woman smiling and pointing at the clean cookstove she has just received." width={810} height={1080} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: "center 30%" }} />
               </div>
             </FadeUp>
           </div>
